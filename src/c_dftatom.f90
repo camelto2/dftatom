@@ -8,7 +8,7 @@ use iso_c_binding, only: c_int, c_double, c_bool
 use dftatom, only: get_Vxc, dp, solve_radial_eigenproblem, integrate, &
         rpoisson_outward_pc, get_atom_orb, atom_lda, mesh_exp, &
         mesh_exp_deriv, atom_rlda, get_atom_orb_rel, &
-        integrate_rproblem_outward, get_Vh
+        integrate_rproblem_outward, get_Vh, integrate_radial_problem_inward
 implicit none
 
 contains
@@ -65,6 +65,15 @@ real(c_double), intent(in) :: E, c, R(N), Rp(N), V(N)
 real(c_double), intent(out) :: P(N), Q(N)
 integer(c_int), intent(out) :: imax
 call integrate_rproblem_outward(l, E, R, Rp, V, Z, c, relat, P, Q, imax)
+end subroutine
+
+subroutine dftatom_integrate_rproblem_inward(N, l, E, R, Rp, V, c, relat, &
+    P, Q, imin) bind(c)
+integer(c_int), intent(in) :: N, l, relat
+real(c_double), intent(in) :: E, c, R(N), Rp(N), V(N)
+real(c_double), intent(out) :: P(N), Q(N)
+integer(c_int), intent(out) :: imin
+call integrate_radial_problem_inward(l, E, R, Rp, V, c, relat, P, Q, imin)
 end subroutine
 
 subroutine dftatom_get_atom_orb(Z, n_orb) bind(c)

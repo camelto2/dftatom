@@ -10,7 +10,7 @@ use utils, only: stop_error
 
 implicit none
 private
-public solve_radial_eigenproblem, integrate_rproblem_outward
+public solve_radial_eigenproblem, integrate_rproblem_outward, integrate_radial_problem_inward
 
 
 contains

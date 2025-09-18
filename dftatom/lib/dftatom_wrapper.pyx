@@ -74,6 +74,21 @@ def integrate_radial_problem_outward(int l, double E,
             &V[0], &Z, &c, &relat, &P[0], &Q[0], &imax)
     return P[:imax], Q[:imax]
 
+def integrate_radial_problem_inward(int l, double E,
+        ndarray[double, mode="c"] R not None,
+        ndarray[double, mode="c"] Rp not None,
+        ndarray[double, mode="c"] V not None,
+        double c, int relat):
+    cdef int N = len(V)
+    assert len(R) == N
+    assert len(Rp) == N
+    cdef int imin
+    cdef ndarray[double, mode="c"] P = empty(N)
+    cdef ndarray[double, mode="c"] Q = empty(N)
+    c_dftatom.dftatom_integrate_rproblem_inward(&N, &l, &E, &R[0], &Rp[0],
+            &V[0], &c, &relat, &P[0], &Q[0], &imin)
+    return P[imin:], Q[imin:]
+
 def atom_lda(int Z, double r_min, double r_max, double a, int N,
         double reigen_eps, int reigen_max_iter, double mixing_eps,
         double mixing_alpha,
